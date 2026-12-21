@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kubeshift"
+version = "0.1.0"
+description = "KubeShift: Türkiye Elektrik Şebekesi İçin Karbon-Farkında Kubernetes Zamanlayıcısı"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = [
+    "data_collector/tests",
+    "carbon_model/tests",
+    "scheduler/tests",
+    "benchmark/tests",
+]
+pythonpath = ["."]
+addopts = "-v"

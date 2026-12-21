@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kubeshift-sample-ai-training
+  annotations:
+    kubeshift.io/delay-tolerant: "true"
+    kubeshift.io/deadline: "2026-12-13T08:00:00+03:00"
+    kubeshift.io/estimated-duration-hours: "4"
+spec:
+  template:
+    metadata:
+      annotations:
+        kubeshift.io/delay-tolerant: "true"
+        kubeshift.io/deadline: "2026-12-13T08:00:00+03:00"
+        kubeshift.io/estimated-duration-hours: "4"
+    spec:
+      schedulerName: kubeshift-scheduler
+      restartPolicy: OnFailure
+      containers:
+        - name: trainer
+          image: python:3.12-slim
+          command: ["python", "-c", "print('Örnek geciktirilebilir yapay zeka eğitim işi')"]
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"

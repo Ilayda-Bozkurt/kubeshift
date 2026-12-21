@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kubeshift-scheduler
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kubeshift-scheduler-role
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "nodes", "events", "bindings", "pods/binding"]
+    verbs: ["get", "list", "watch", "create", "patch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kubeshift-scheduler-binding
+subjects:
+  - kind: ServiceAccount
+    name: kubeshift-scheduler
+    namespace: kube-system
+roleRef:
+  kind: ClusterRole
+  name: kubeshift-scheduler-role
+  apiGroup: rbac.authorization.k8s.io

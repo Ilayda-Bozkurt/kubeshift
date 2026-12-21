@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: kubeshift-sample-backup
+  annotations:
+    kubeshift.io/delay-tolerant: "true"
+    kubeshift.io/deadline: "2026-12-13T06:00:00+03:00"
+    kubeshift.io/estimated-duration-hours: "1.5"
+spec:
+  schedulerName: kubeshift-scheduler
+  restartPolicy: Never
+  containers:
+    - name: backup-worker
+      image: busybox:1.36
+      command: ["sh", "-c", "echo 'Örnek geciktirilebilir yedekleme iş yükü'"]
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"

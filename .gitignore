@@ -1,0 +1,26 @@
+# Gizli anahtarlar ve ortam dosyaları
+.env
+.eptr2-tgt
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Yerel veritabanı ve model çıktıları
+*.db
+*.sqlite
+*.sqlite3
+artifacts/
+data/raw/
+data/processed/
+
+# IDE
+.vscode/
+.idea/
